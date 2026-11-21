@@ -1,8 +1,11 @@
 from selenium import webdriver
 from selenium.webdriver.firefox.service import Service as FirefoxService
 from selenium.webdriver.chrome.service import Service as ChromeService
+from selenium.webdriver.edge.service import Service as EdgeService
 from webdriver_manager.chrome import ChromeDriverManager
+from webdriver_manager.microsoft import EdgeChromiumDriverManager
 from webdriver_manager.firefox import GeckoDriverManager
+
 
 #Попробовал вариант для Сафари
 # options = webdriver.SafariOptions()
@@ -11,7 +14,7 @@ from webdriver_manager.firefox import GeckoDriverManager
 # driver.get(base_url)
 # driver.set_window_size(1920, 1080)
 # # input("Enter any key to continue...")
-# driver.quit()
+# driver.close()
 
 
 #Пример, который взят из ролика
@@ -22,11 +25,21 @@ from webdriver_manager.firefox import GeckoDriverManager
 # driver.get(base_url)
 # driver.set_window_size(1920, 1080)
 
-#Вариант для firefox
-options = webdriver.FirefoxOptions()
-driver = webdriver.Firefox(options=options, service=FirefoxService(GeckoDriverManager().install()))
+
+# Вариант для firefox
+# options = webdriver.FirefoxOptions()
+# driver = webdriver.Firefox(options=options, service=FirefoxService(GeckoDriverManager().install()))
+# base_url = 'https://www.google.com/'
+# driver.get(base_url)
+# driver.set_window_size(1920, 1080)
+# input("Enter any key to continue...")
+# driver.close()
+
+
+#Версия для edge
+driver = webdriver.Edge(service=EdgeService(EdgeChromiumDriverManager().install()))
 base_url = 'https://www.google.com/'
 driver.get(base_url)
 driver.set_window_size(1920, 1080)
 input("Enter any key to continue...")
-driver.quit()
+driver.close()
