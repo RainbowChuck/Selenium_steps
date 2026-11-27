@@ -7,12 +7,15 @@ def create_driver(browser: str):
     match browser:
         case 'firefox':
             options = webdriver.FirefoxOptions()
+            options.add_argument('--headless')
             driver = webdriver.Firefox(options=options)
         case 'chrome':
             options = webdriver.ChromeOptions()
+            options.add_argument('--headless')
             driver = webdriver.Chrome(options=options)
         case 'edge':
             options = webdriver.EdgeOptions()
+            options.add_argument('--headless')
             driver = webdriver.Edge(options=options)
         case 'safari':
             options = webdriver.SafariOptions()
