@@ -30,22 +30,34 @@ def create_driver(browser: str):
         user_name.send_keys('standard_user')
         print('Input login')
         password = driver.find_element(By.XPATH, '//input[contains(@id,"password")]') #By.ID, 'password'
-        password.send_keys('secret_sauce')
+        password.send_keys('ashhans')#'secret_sauce')
         print('Input password')
         print(driver.title, driver.current_url)
         button_login = driver.find_element(By.ID, "login-button")
         button_login.click()
         print('Button click')
         print(driver.title, driver.current_url)
-        get_url = driver.current_url
-        url = "https://www.saucedemo.com/inventory.html"
-        assert url == get_url
-        print('URL корректен')
-        text_products = driver.find_element(By.XPATH, "//span[@class='title']")
-        print(text_products.text)
-        value_text_products = text_products.text
-        assert value_text_products == 'Products'
-        print('Заголовок корректен')
+        #
+        # get_url = driver.current_url
+        # url = "https://www.saucedemo.com/inventory.html"
+        # assert url == get_url
+        # print('URL корректен')
+        warning_text = driver.find_element(By.XPATH, "//h3[@data-test='error']")
+        value_warning_text = warning_text.text
+        assert value_warning_text == "Epic sadface: Username and password do not match any user in this service"
+        print('Сообщение корректно')
+        error_button = driver.find_element(By.XPATH, "//button[@class='error-button']")
+        error_button.click()
+        print('Error Button click')
+        # get_url = driver.current_url
+        # url = "https://www.saucedemo.com/inventory.html"
+        # assert url != get_url
+        # print('URL корректен')
+        # text_products = driver.find_element(By.XPATH, "//span[@class='title']")
+        # print(text_products.text)
+        # value_text_products = text_products.text
+        # assert value_text_products == 'Products'
+        # print('Заголовок корректен')
     finally:
         driver.quit()
 
