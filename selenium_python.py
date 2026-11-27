@@ -28,6 +28,10 @@ def create_driver(browser: str):
         password = driver.find_element(By.XPATH, '//input[contains(@id,"password")]') #By.ID, 'password'
         password.send_keys('secret_sauce')
         print(driver.title, driver.current_url)
+        button_login = driver.find_element(By.ID, "login-button")
+        button_login.click()
+        print(driver.title, driver.current_url)
+
     finally:
         driver.quit()
 
