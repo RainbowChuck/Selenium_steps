@@ -1,5 +1,6 @@
 import time
 from selenium import webdriver
+from selenium.webdriver.common.by import By
 
 
 def create_driver(browser: str):
@@ -19,14 +20,17 @@ def create_driver(browser: str):
         case _:
             raise ValueError("неизвестный браузер")
     try:
-        base_url = 'https://www.google.com/'
+        base_url = 'https://www.saucedemo.com'
         driver.get(base_url)
         driver.set_window_size(1920, 1080)
-        time.sleep(3)
+        user_name = driver.find_element(By.ID, 'user-name')
+        user_name.send_keys('standard_user')
+        password = driver.find_element(By.ID, 'password')
+        password.send_keys('secret_sauce')
         print(driver.title, driver.current_url)
     finally:
         driver.quit()
 
 
-create_driver(input("Введите браузер"))
+create_driver(input("Введите браузер").lower().strip())
 
