@@ -1,0 +1,34 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+
+
+def create_driver(browser: str) -> None:
+    match browser:
+        case 'firefox':
+            options = webdriver.FirefoxOptions()
+            driver = webdriver.Firefox(options=options)
+        case 'chrome':
+            options = webdriver.ChromeOptions()
+            driver = webdriver.Chrome(options=options)
+        case 'edge':
+            options = webdriver.EdgeOptions()
+            driver = webdriver.Edge(options=options)
+        case 'safari':
+            options = webdriver.SafariOptions()
+            driver = webdriver.Safari(options=options)
+        case _:
+            raise ValueError("неизвестный браузер")
+
+    base_url = 'https://www.saucedemo.com'
+    driver.get(base_url)
+    driver.set_window_size(1920, 1080)
+    user_name = driver.find_element(By.XPATH, "//*[@id='user-name']")
+    user_name.send_keys('standard_user')
+    password = driver.find_element(By.XPATH, "//*[@id='password']")
+    password.send_keys('secret_sauce')
+    button = driver.find_element(By.ID, 'login-button')
+    button.click()
+
+
+
+create_driver('firefox')#input("Введите браузер").lower().strip())
