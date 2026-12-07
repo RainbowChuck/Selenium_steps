@@ -9,5 +9,4 @@ def create_driver():
     driver.get(base_url)
     driver.set_window_size(1920, 1080)
 
-
 create_driver()

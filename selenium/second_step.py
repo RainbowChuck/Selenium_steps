@@ -22,7 +22,5 @@ def create_driver(browser: str) -> None:
     driver.get(base_url)
     driver.set_window_size(1920, 1080)
 
-
-
 create_driver('firefox')#input("Введите браузер").lower().strip())
 

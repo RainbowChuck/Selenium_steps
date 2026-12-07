@@ -22,13 +22,14 @@ def create_driver(browser: str) -> None:
     base_url = 'https://www.saucedemo.com'
     driver.get(base_url)
     driver.set_window_size(1920, 1080)
+
     user_name = driver.find_element(By.XPATH, "//*[@id='user-name']")
     user_name.send_keys('standard_user')
+
     password = driver.find_element(By.XPATH, "//*[@id='password']")
     password.send_keys('secret_sauce')
+
     button = driver.find_element(By.ID, 'login-button')
     button.click()
-
-
 
 create_driver('firefox')#input("Введите браузер").lower().strip())
